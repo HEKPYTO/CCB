@@ -1,8 +1,9 @@
-# local working records; not part of the public package
-AGENTS.md
-HANDOFF.md
+*.md
 docs/
 research/
+!README.md
+!**/README.md
+!LICENSE
 
 # python
 .venv/
@@ -22,4 +23,3 @@ build/
 
 # os
 .DS_Store
-
