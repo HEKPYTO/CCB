@@ -4,6 +4,9 @@ on:
   push:
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   test:
     runs-on: ${{ matrix.os }}
@@ -14,6 +17,8 @@ jobs:
         python: ["3.11", "3.12", "3.13"]
     steps:
       - uses: actions/checkout@v4
+      - name: Enforce markdown surface
+        run: test -z "$(git ls-files '*.md' ':(exclude)README.md' ':(exclude)**/README.md')"
       - uses: astral-sh/setup-uv@v5
         with:
           python-version: ${{ matrix.python }}

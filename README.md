@@ -1,5 +1,10 @@
 # Certified Corruption Budget
 
+[![PyPI](https://img.shields.io/pypi/v/certified-corruption-budget)](https://pypi.org/project/certified-corruption-budget/)
+[![Python](https://img.shields.io/pypi/pyversions/certified-corruption-budget)](https://pypi.org/project/certified-corruption-budget/)
+[![CI](https://img.shields.io/github/actions/workflow/status/HEKPYTO/CCB/ci.yml?branch=main)](https://github.com/HEKPYTO/CCB/actions/workflows/ci.yml)
+[![License](https://img.shields.io/pypi/l/certified-corruption-budget)](https://github.com/HEKPYTO/CCB/blob/main/LICENSE)
+
 Attach a **certified corruption budget** to leaderboard claims.
 
 Every ranking claim gets a number `B_hat`: with probability at least `1 - alpha`,
@@ -24,15 +29,27 @@ and Bonferroni leaderboards, attack replays, a human table, a stable `ccb/v1`
 JSON envelope, and a self-contained HTML report are implemented and tested.
 Published on PyPI as `certified-corruption-budget`.
 
-## Install
+## Features
 
-```sh
-pip install certified-corruption-budget
-```
+- Ingests pairwise records from JSONL or CSV.
+- Emits edge and lead certificates with insertion or replacement costs.
+- Emits simultaneous certificates for a whole leaderboard.
+- Corrects for selecting the best of `V` private model variants.
+- Replays burst, flip, and spread attacks against the certificate and the
+  paper's baselines.
+- Produces a human table, a stable JSON envelope, and a static HTML report.
+
+## Quick start
 
 Python 3.11 or newer; NumPy is the only runtime dependency.
 
-## Example
+```sh
+pip install certified-corruption-budget
+ccb version
+ccb certify --input records.jsonl --pair model-x,model-y
+```
+
+Example output:
 
 ```sh
 $ ccb certify --input records.jsonl --pair model-x,model-y
@@ -45,16 +62,6 @@ certified_at  13
 
 At alpha=0.05, the edge claim that model-x has had an advantage over model-y holds unless more than 2 of the first 20 records were forged or altered (replacement cost).
 ```
-
-## What it does
-
-- Ingests pairwise records from JSONL or CSV.
-- Emits edge and lead certificates with insertion or replacement costs.
-- Emits simultaneous certificates for a whole leaderboard.
-- Corrects for selecting the best of `V` private model variants.
-- Replays burst, flip, and spread attacks against the certificate and the
-  paper's baselines.
-- Produces a human table, a stable JSON envelope, and a static HTML report.
 
 ## CLI
 
@@ -98,13 +105,25 @@ CSV header.
 - Local files only. There is no hosted ingestion, account, or database.
 - The paper is a preprint; the implementation is not peer reviewed.
 
-## Security and contributing
+## Development
+
+```sh
+uv sync
+uv run pytest
+uv run ruff check .
+uv run ruff format --check .
+```
 
 Report vulnerabilities through a GitHub security advisory, not a public issue.
+A change to a certificate or leaderboard formula needs a proof or a citation to
+the paper; name the section in the function docstring.
 
-Development: `uv sync`, then `uv run pytest` and `uv run ruff check .`. A change
-to a certificate or leaderboard formula needs a proof or a citation to the
-paper; name the section in the function docstring.
+## Documentation
+
+|Path|Contents|
+|---|---|
+|`examples/README.md`|Sample records and copy-paste CLI commands|
+|`src/ccb/README.md`|Module map and formula references|
 
 ## Licence
 
